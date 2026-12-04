@@ -34,3 +34,7 @@ No app to install and no login. Scan the QR code on a screen and you're in.
 ### Moderation
 
 Organizers can hide any answer, and it disappears from every screen right away.
+
+## License
+
+[MIT](LICENSE)
