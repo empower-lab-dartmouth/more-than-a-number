@@ -7,7 +7,7 @@ A mobile-web experience for CHI 2027 in Pittsburgh that helps attendees see the 
 ## The idea
 
 - There's a big set of numbered questions. Each number always maps to the **same question for everyone**, all week. For example, #42 is always "What's a smell that takes you home?"
-- Most questions are light and personal (smells, songs, first jobs). Some are about CHI ("Worst interface you used today?").
+- Most questions are light and personal (smells, songs, first jobs). Some are about CHI ("What's your first CHI memory?").
 - You answer in a few words, then **wear your number** as a big sticker on your chest.
 - Strangers ask "What's your 42?" If you share a number, you compare answers.
 - **Hallway screens** show answers as they come in, so you see yourself appear and the people around you have something to talk about.
