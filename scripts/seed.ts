@@ -57,8 +57,8 @@ const people: P[] = [
   ["Fatou", "student", "coral"],
 ];
 const ids = await sql.query(
-  `INSERT INTO participants (first_name, tag, color)
-   SELECT * FROM unnest($1::text[], $2::text[], $3::text[]) RETURNING id`,
+  `INSERT INTO participants (first_name, tag, color, demo)
+   SELECT *, true FROM unnest($1::text[], $2::text[], $3::text[]) RETURNING id`,
   [people.map((p) => p[0]), people.map((p) => p[1]), people.map((p) => p[2])],
 );
 const pid = (i: number) => ids[i % ids.length].id as string;
@@ -127,8 +127,8 @@ const answers: [number, number, string, string, number][] = [
   [3, 128, "Arguing about fonts over lunch", "foyer", 6],
 ];
 await sql.query(
-  `INSERT INTO answers (participant_id, number, text, screen_id, created_at)
-   SELECT p, n, t, s, now() - make_interval(mins => m)
+  `INSERT INTO answers (participant_id, number, text, screen_id, created_at, demo)
+   SELECT p, n, t, s, now() - make_interval(mins => m), true
    FROM unnest($1::uuid[], $2::int[], $3::text[], $4::text[], $5::int[]) AS x(p, n, t, s, m)`,
   [
     answers.map((a) => pid(a[0])),

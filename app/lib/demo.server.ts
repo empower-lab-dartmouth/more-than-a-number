@@ -1,12 +1,16 @@
 // Demo mode: simulated attendees answering, so the screens feel alive in a demo.
 // Turn it on with DEMO=1. Open screens ping /api/demo every few seconds; the server
 // adds at most one fake answer per DEMO_EVERY_SECONDS no matter how many screens are open.
-// Fake rows are flagged `demo` and pruned after a few hours. Real answers still show up live.
+// Fake rows (and the seed data) are flagged `demo` and cleared after DEMO_KEEP_MINUTES. Real answers still show up live.
 import { currentSpotlight, sql } from "./db.server";
 import { COLORS, TAGS } from "./people";
 
 export const DEMO = process.env.DEMO === "1" || process.env.DEMO === "true";
 const EVERY = Math.max(2, Number(process.env.DEMO_EVERY_SECONDS) || 8);
+/** Fake (demo + seed) answers older than this are deleted... */
+const KEEP_MINUTES = Math.max(1, Number(process.env.DEMO_KEEP_MINUTES) || 30);
+/** ...except the newest few per number, so no question ever looks empty. */
+const KEEP_PER_NUMBER = 4;
 
 const NAMES = [
   "Ana", "Ben", "Chloé", "Dev", "Emeka", "Freya", "Gabriel", "Hana", "Ivan", "Jade",
@@ -117,13 +121,29 @@ export async function demoTick(screenId: string) {
     [Math.random() < 0.1 ? null : pick(NAMES), pick(TAGS).id, pick(COLORS), number, text, target, EVERY],
   );
 
-  if (Date.now() - lastPrune > 10 * 60_000) {
+  if (Date.now() - lastPrune > 60_000) {
     lastPrune = Date.now();
-    await sql.query(`DELETE FROM answers WHERE demo AND created_at < now() - interval '3 hours'`);
-    await sql.query(
-      `DELETE FROM participants p WHERE demo AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.participant_id = p.id)`,
-    );
+    await pruneDemo();
   }
 
   return (rows[0]?.id as string | undefined) ?? null;
+}
+
+/** Clear old fake answers (never real ones), keeping the newest few per number. */
+export async function pruneDemo() {
+  await sql.query(
+    `DELETE FROM answers WHERE demo
+       AND created_at < now() - make_interval(mins => $1)
+       AND id NOT IN (
+         SELECT id FROM (
+           SELECT id, row_number() OVER (PARTITION BY number ORDER BY created_at DESC) AS rn
+           FROM answers WHERE NOT hidden
+         ) ranked WHERE rn <= $2
+       )`,
+    [KEEP_MINUTES, KEEP_PER_NUMBER],
+  );
+  await sql.query(
+    `DELETE FROM participants p WHERE demo
+       AND NOT EXISTS (SELECT 1 FROM answers a WHERE a.participant_id = p.id)`,
+  );
 }
