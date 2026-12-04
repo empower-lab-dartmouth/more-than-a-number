@@ -164,27 +164,36 @@ function LiveFeed({
         />
         Live at this screen
       </p>
-      <ol className="mt-4 flex min-h-0 flex-1 flex-col gap-2.5">
+      <ol className="mt-3 flex min-h-0 flex-1 flex-col divide-y divide-line">
         {rows.slice(0, 4).map((r) => {
           const fresh = justNow.has(r.id);
           const c = isColor(r.color) ? r.color : "coral";
           return (
             <li
               key={r.id}
-              className={`flex h-[118px] shrink-0 flex-col justify-center rounded-2xl px-5 ${fresh ? "anim-rise" : "border-b border-line"}`}
-              style={fresh ? { background: HEX[c], color: ON_COLOR[c] } : undefined}
+              className={`relative flex h-[124px] shrink-0 flex-col justify-center ${fresh ? "anim-rise pl-5" : ""}`}
             >
-              <p className={`line-clamp-1 text-[15px] font-medium ${fresh ? "opacity-85" : "text-muted"}`}>
+              {fresh && (
+                <span
+                  aria-hidden
+                  className="absolute inset-y-4 left-0 w-1.5 rounded-full"
+                  style={{ background: HEX[c] }}
+                />
+              )}
+              <p className="line-clamp-1 text-[15px] font-medium text-muted">
                 {fresh && (
-                  <span className="mr-2 rounded-full bg-ink px-2 py-0.5 text-[12px] font-bold tracking-wider text-paper">
+                  <span
+                    className="mr-2 rounded-full px-2 py-0.5 text-[12px] font-bold tracking-wider"
+                    style={{ background: HEX[c], color: ON_COLOR[c] }}
+                  >
                     JUST NOW
                   </span>
                 )}
                 <span className="font-bold">#{r.number}</span> {r.question}
               </p>
               <p className="mt-1 line-clamp-2 text-[24px] font-semibold leading-[1.15]">{r.text}</p>
-              <p className={`mt-1 flex items-center gap-2 text-[14px] ${fresh ? "opacity-85" : "text-muted"}`}>
-                {!fresh && <Dot color={r.color} size={10} />}
+              <p className="mt-1 flex items-center gap-2 text-[14px] text-muted">
+                <Dot color={r.color} size={10} />
                 {r.first_name ?? "Someone"} · {r.screen_name ? `at ${r.screen_name}` : tagLabel(r.tag)} ·{" "}
                 {fresh ? "just now" : timeAgo(r.created_at, now)}
               </p>
