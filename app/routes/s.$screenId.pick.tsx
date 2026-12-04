@@ -35,16 +35,16 @@ export default function Pick({ loaderData, params }: Route.ComponentProps) {
 
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
   const keyClass =
-    "h-16 rounded-2xl bg-white text-3xl font-bold ring-1 ring-line active:bg-line focus-visible:outline-2 focus-visible:outline-ink";
+    "h-14 rounded-2xl bg-white text-2xl font-bold ring-1 ring-line active:bg-line focus-visible:outline-2 focus-visible:outline-ink";
 
   return (
     <main className="flex flex-1 flex-col">
-      <h1 className="mt-4 text-[34px] font-extrabold leading-none tracking-tight">Pick a number</h1>
+      <h1 className="mt-4 text-[26px] font-extrabold leading-none tracking-tight">Pick a number</h1>
       <p className="mt-2 text-muted">Any number from 1 to 3,000. Same number, same question, for everyone.</p>
 
       <output
         aria-live="polite"
-        className="mt-5 flex h-28 items-center justify-center rounded-3xl text-7xl font-black tabular-nums tracking-tight"
+        className="mt-5 flex h-20 items-center justify-center rounded-3xl text-5xl font-black tabular-nums tracking-tight"
         style={{ background: value ? color : "white", color: value ? (me.color === "blue" || me.color === "purple" ? "#fff" : "#1E1A16") : "#E9E1D4" }}
       >
         {value ? `#${value}` : "#–"}
@@ -71,7 +71,7 @@ export default function Pick({ loaderData, params }: Route.ComponentProps) {
         <button
           type="button"
           onClick={() => go(randomNumber())}
-          className="rounded-2xl border-2 border-ink py-4 text-lg font-bold"
+          className="rounded-2xl border-2 border-ink py-3.5 text-base font-bold"
         >
           Surprise me
         </button>
@@ -79,7 +79,7 @@ export default function Pick({ loaderData, params }: Route.ComponentProps) {
           type="button"
           disabled={!valid}
           onClick={() => go(n)}
-          className="rounded-2xl bg-ink py-4 text-lg font-bold text-paper disabled:opacity-30"
+          className="rounded-2xl bg-ink py-3.5 text-base font-bold text-paper disabled:opacity-30"
         >
           See question
         </button>

@@ -14,7 +14,7 @@ export default function Wear({ loaderData, params }: Route.ComponentProps) {
   const digits = String(answer.number).length;
   return (
     <main className="flex flex-1 flex-col">
-      <h1 className="mt-6 text-[34px] font-extrabold leading-[1.05] tracking-tight">Wear your {answer.number}</h1>
+      <h1 className="mt-6 text-[26px] font-extrabold leading-[1.05] tracking-tight">Wear your {answer.number}</h1>
       <p className="mt-2 text-muted">
         Grab a sticker, write your number big, put it on your chest. When someone asks “What's your {answer.number}?”, tell them.
       </p>
@@ -37,13 +37,13 @@ export default function Wear({ loaderData, params }: Route.ComponentProps) {
 
       <figure className="mt-8 rounded-2xl bg-white p-4 ring-1 ring-line">
         <figcaption className="text-sm font-semibold text-muted">{answer.question}</figcaption>
-        <blockquote className="mt-1 text-xl font-semibold">{answer.text}</blockquote>
+        <blockquote className="mt-1 text-lg font-semibold">{answer.text}</blockquote>
       </figure>
 
       <div className="mt-auto pt-8">
         <Link
           to={`/s/${params.screenId}/pick`}
-          className="block w-full rounded-2xl bg-ink py-4 text-center text-lg font-bold text-paper"
+          className="block w-full rounded-2xl bg-ink py-3.5 text-center text-base font-bold text-paper"
         >
           Answer another number
         </Link>

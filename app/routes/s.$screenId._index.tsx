@@ -30,10 +30,10 @@ export default function Join({ actionData }: Route.ComponentProps) {
   const busy = useNavigation().state !== "idle";
   return (
     <main className="flex flex-1 flex-col">
-      <h1 className="mt-8 text-[44px] font-extrabold leading-[0.95] tracking-tight">
+      <h1 className="mt-8 text-[32px] font-extrabold leading-[1.05] tracking-tight">
         Who's behind the badge?
       </h1>
-      <p className="mt-3 text-lg text-muted">
+      <p className="mt-2 text-base text-muted">
         Pick a number, answer its question, and wear it. Strangers will ask.
       </p>
 
@@ -46,7 +46,7 @@ export default function Join({ actionData }: Route.ComponentProps) {
           name="first_name"
           autoComplete="given-name"
           maxLength={24}
-          className="mt-2 rounded-2xl border border-line bg-white px-4 py-3.5 text-lg outline-none focus:border-ink"
+          className="mt-2 rounded-2xl border border-line bg-white px-4 py-3 text-base outline-none focus:border-ink"
           placeholder="Maya"
         />
 
@@ -56,7 +56,7 @@ export default function Join({ actionData }: Route.ComponentProps) {
             {TAGS.map((t, i) => (
               <label key={t.id} className="cursor-pointer">
                 <input type="radio" name="tag" value={t.id} defaultChecked={i === 0} className="peer sr-only" />
-                <span className="block rounded-full border border-line bg-white px-4 py-2.5 text-base font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-blue">
+                <span className="block rounded-full border border-line bg-white px-4 py-2 text-[15px] font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-blue">
                   {t.label}
                 </span>
               </label>
@@ -72,7 +72,7 @@ export default function Join({ actionData }: Route.ComponentProps) {
         <div className="mt-auto pt-8">
           <button
             disabled={busy}
-            className="w-full rounded-2xl bg-ink py-4 text-lg font-bold text-paper disabled:opacity-60"
+            className="w-full rounded-2xl bg-ink py-3.5 text-base font-bold text-paper disabled:opacity-60"
           >
             {busy ? "One sec…" : "Let's go"}
           </button>

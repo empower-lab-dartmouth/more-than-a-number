@@ -45,12 +45,12 @@ export default function Answer({ loaderData, actionData, params }: Route.Compone
   return (
     <main className="flex flex-1 flex-col">
       <div
-        className="mt-4 inline-flex self-start rounded-2xl px-4 py-1.5 text-4xl font-black tabular-nums"
+        className="mt-4 inline-flex self-start rounded-2xl px-4 py-1 text-2xl font-black tabular-nums"
         style={{ background: HEX[c], color: ON_COLOR[c] }}
       >
         #{question.number}
       </div>
-      <h1 className="mt-4 text-[34px] font-extrabold leading-[1.05] tracking-tight">{question.text}</h1>
+      <h1 className="mt-4 text-[26px] font-extrabold leading-[1.05] tracking-tight">{question.text}</h1>
 
       <Form method="post" className="mt-6 flex flex-1 flex-col">
         <label htmlFor="text" className="sr-only">
@@ -65,7 +65,7 @@ export default function Answer({ loaderData, actionData, params }: Route.Compone
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="A few words is perfect"
-          className="resize-none rounded-2xl border border-line bg-white px-4 py-3.5 text-xl font-semibold outline-none focus:border-ink"
+          className="resize-none rounded-2xl border border-line bg-white px-4 py-3 text-lg font-semibold outline-none focus:border-ink"
           aria-describedby="count"
         />
         <div className="mt-1.5 flex justify-between text-sm text-muted">
@@ -83,7 +83,7 @@ export default function Answer({ loaderData, actionData, params }: Route.Compone
         <div className="mt-auto grid gap-2 pt-8">
           <button
             disabled={busy || !text.trim()}
-            className="w-full rounded-2xl bg-ink py-4 text-lg font-bold text-paper disabled:opacity-30"
+            className="w-full rounded-2xl bg-ink py-3.5 text-base font-bold text-paper disabled:opacity-30"
           >
             {busy ? "Sending…" : "Send to the screen"}
           </button>
