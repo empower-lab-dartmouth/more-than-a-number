@@ -11,6 +11,8 @@ import type { Route } from "./+types/root";
 import "./app.css";
 
 export const links: Route.LinksFunction = () => [
+  { rel: "icon", type: "image/png", href: "/icon-ink.png" },
+  { rel: "apple-touch-icon", href: "/icon-ink.png" },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
     rel: "preconnect",
@@ -26,6 +28,9 @@ export const links: Route.LinksFunction = () => [
 export const meta: Route.MetaFunction = () => [
   { title: "More Than a Number · CHI 2027" },
   { name: "description", content: "Pick a number. Wear it. Ask about it." },
+  { property: "og:title", content: "More Than a Number · CHI 2027" },
+  { property: "og:description", content: "Pick a number. Wear it. Ask about it." },
+  { property: "og:image", content: "/icon-coral.png" },
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {

@@ -12,6 +12,7 @@ import type { Route } from "./+types/screen.$screenId";
 import { answersForNumber, currentSpotlight, elsewhereFor, feedFor, getScreen } from "~/lib/db.server";
 import { realtimeUrl, sealLive } from "~/lib/realtime.server";
 import { useLiveRows, useNow } from "~/lib/live";
+import { LogoMark } from "~/components/Logo";
 import { HEX, isColor, ON_COLOR, tagLabel, timeAgo, type AnswerRow } from "~/lib/people";
 
 const SWAP_MS = 6000;
@@ -217,9 +218,12 @@ function Banner({ qr, joinUrl }: { qr: string; joinUrl: string }) {
         dangerouslySetInnerHTML={{ __html: qr }}
       />
       <p className="text-[32px] font-extrabold tracking-tight">Pick a number. Wear it. Ask about it.</p>
-      <div className="ml-auto text-right leading-tight">
-        <p className="text-[18px] font-extrabold">More Than a Number</p>
-        <p className="text-[15px] text-paper/70">CHI 2027 · Pittsburgh</p>
+      <div className="ml-auto flex items-center gap-4">
+        <div className="text-right leading-tight">
+          <p className="text-[18px] font-extrabold">More Than a Number</p>
+          <p className="text-[15px] text-paper/70">CHI 2027 · Pittsburgh</p>
+        </div>
+        <LogoMark variant="onDark" className="h-10 w-auto" title={null} />
       </div>
     </footer>
   );

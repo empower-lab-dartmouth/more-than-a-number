@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import type { Route } from "./+types/_index";
 import { sql } from "~/lib/db.server";
+import { LogoMark } from "~/components/Logo";
 
 export async function loader() {
   const screens = await sql.query(`SELECT id, name FROM screens ORDER BY name`);
@@ -10,7 +11,8 @@ export async function loader() {
 export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <main className="mx-auto max-w-md px-6 py-12">
-      <p className="text-sm font-semibold uppercase tracking-widest text-muted">CHI 2027 · Pittsburgh</p>
+      <LogoMark variant="onLight" className="h-12 w-auto" title={null} />
+      <p className="mt-8 text-sm font-semibold uppercase tracking-widest text-muted">CHI 2027 · Pittsburgh</p>
       <h1 className="mt-2 text-5xl font-extrabold leading-[0.95] tracking-tight">More Than a Number</h1>
       <p className="mt-4 text-lg text-muted">Pick a number. Wear it. Ask about it.</p>
 
