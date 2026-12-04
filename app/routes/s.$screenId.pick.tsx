@@ -35,20 +35,45 @@ export default function Pick({ loaderData, params }: Route.ComponentProps) {
 
   const keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
   const keyClass =
-    "h-14 rounded-2xl bg-white text-2xl font-bold ring-1 ring-line active:bg-line focus-visible:outline-2 focus-visible:outline-ink";
+    "h-14 rounded-2xl bg-white text-2xl font-bold ring-1 ring-line active:bg-line";
 
   return (
     <main className="flex flex-1 flex-col">
       <h1 className="mt-4 text-[26px] font-extrabold leading-none tracking-tight">Pick a number</h1>
       <p className="mt-2 text-muted">Any number from 1 to 3,000. Same number, same question, for everyone.</p>
 
-      <output
-        aria-live="polite"
+      {/* A real input: type directly (opens the numeric keyboard) or use the keypad below. */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (valid) go(n);
+        }}
         className="mt-5 flex h-20 items-center justify-center rounded-3xl text-5xl font-black tabular-nums tracking-tight"
-        style={{ background: value ? color : "white", color: value ? (me.color === "blue" || me.color === "purple" ? "#fff" : "#1E1A16") : "#E9E1D4" }}
+        style={{ background: value ? color : "white", color: value ? (me.color === "blue" || me.color === "purple" ? "#fff" : "#1E1A16") : "#6B6259" }}
       >
-        {value ? `#${value}` : "#–"}
-      </output>
+        <label htmlFor="number" className="sr-only">
+          Number from 1 to {MAX_NUMBER}
+        </label>
+        <span aria-hidden>#</span>
+        <input
+          id="number"
+          inputMode="numeric"
+          pattern="[0-9]*"
+          autoComplete="off"
+          placeholder="–"
+          value={value}
+          onChange={(e) => {
+            const digits = e.target.value.replace(/\D/g, "").replace(/^0+/, "");
+            if (Number(digits) <= MAX_NUMBER) setValue(digits);
+          }}
+          aria-describedby="number-hint"
+          className="w-[4.2ch] bg-transparent text-center outline-offset-4 placeholder:text-muted"
+          style={{ width: `${Math.max(1, value.length) + 0.4}ch` }}
+        />
+        <span id="number-hint" className="sr-only">
+          Press Enter to see the question.
+        </span>
+      </form>
 
       <div className="mt-4 grid grid-cols-3 gap-2" role="group" aria-label="Number keypad">
         {keys.map((k) => (
@@ -93,6 +118,7 @@ export default function Pick({ loaderData, params }: Route.ComponentProps) {
               <Link
                 key={p.number}
                 to={`/s/${params.screenId}/q/${p.number}`}
+                aria-label={`Number ${p.number}, ${p.n} ${p.n === 1 ? "answer" : "answers"} here`}
                 className="rounded-full bg-white px-4 py-2 font-bold ring-1 ring-line"
               >
                 #{p.number} <span className="font-medium text-muted">· {p.n}</span>

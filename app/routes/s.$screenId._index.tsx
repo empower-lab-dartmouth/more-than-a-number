@@ -46,7 +46,7 @@ export default function Join({ actionData }: Route.ComponentProps) {
           name="first_name"
           autoComplete="given-name"
           maxLength={24}
-          className="mt-2 rounded-2xl border border-line bg-white px-4 py-3 text-base outline-none focus:border-ink"
+          className="mt-2 rounded-2xl border border-line bg-white px-4 py-3 text-base focus:border-ink"
           placeholder="Maya"
         />
 
@@ -56,7 +56,7 @@ export default function Join({ actionData }: Route.ComponentProps) {
             {TAGS.map((t, i) => (
               <label key={t.id} className="cursor-pointer">
                 <input type="radio" name="tag" value={t.id} defaultChecked={i === 0} className="peer sr-only" />
-                <span className="block rounded-full border border-line bg-white px-4 py-2 text-[15px] font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:ring-2 peer-focus-visible:ring-blue">
+                <span className="block rounded-full border border-line bg-white px-4 py-2 text-[15px] font-semibold peer-checked:border-ink peer-checked:bg-ink peer-checked:text-paper peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-blue">
                   {t.label}
                 </span>
               </label>
@@ -64,7 +64,7 @@ export default function Join({ actionData }: Route.ComponentProps) {
           </div>
         </fieldset>
         {actionData?.error && (
-          <p role="alert" className="mt-3 font-semibold text-coral">
+          <p role="alert" className="mt-3 font-semibold text-error">
             {actionData.error}
           </p>
         )}

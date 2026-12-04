@@ -11,11 +11,22 @@
   --color-yellow: #ffc93c;
   --color-green: #3dbe6e;
   --color-purple: #7c4deb;
+  --color-error: #b3261e; /* readable red for messages: ~6:1 on paper */
 }
 
 html,
 body {
   @apply bg-paper text-ink font-sans antialiased;
+}
+
+/* One consistent, high-contrast focus ring for every interactive element. */
+:where(a, button, input, textarea, select, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 3px solid var(--color-blue);
+  outline-offset: 2px;
+}
+/* Headings receive focus programmatically after navigation; no ring needed there. */
+[tabindex="-1"]:focus {
+  outline: none;
 }
 
 @keyframes rise-in {

@@ -132,7 +132,7 @@ function QuestionOfTheHour({ number, question, pool }: { number: number; questio
               </figcaption>
             </figure>
           ) : (
-            <div key={`empty-${i}`} className="border-t-2 border-dashed border-line pt-3 text-[20px] font-semibold text-muted/60">
+            <div key={`empty-${i}`} className="border-t-2 border-dashed border-line pt-3 text-[20px] font-semibold text-muted">
               Your answer here?
             </div>
           );

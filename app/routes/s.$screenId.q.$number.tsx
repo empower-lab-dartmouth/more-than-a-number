@@ -65,7 +65,7 @@ export default function Answer({ loaderData, actionData, params }: Route.Compone
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="A few words is perfect"
-          className="resize-none rounded-2xl border border-line bg-white px-4 py-3 text-lg font-semibold outline-none focus:border-ink"
+          className="resize-none rounded-2xl border border-line bg-white px-4 py-3 text-lg font-semibold focus:border-ink"
           aria-describedby="count"
         />
         <div className="mt-1.5 flex justify-between text-sm text-muted">
@@ -75,7 +75,7 @@ export default function Answer({ loaderData, actionData, params }: Route.Compone
           </span>
         </div>
         {actionData?.error && (
-          <p role="alert" className="mt-2 font-semibold text-coral">
+          <p role="alert" className="mt-2 font-semibold text-error">
             {actionData.error}
           </p>
         )}
