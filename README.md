@@ -22,7 +22,7 @@ No app to install and no login. Scan the QR code on a screen and you're in.
 
 1. **Join**: add your first name if you want, and pick a tag (first-timer, student, industry, academia, veteran). You get a color, which links your phone, your answers on screen, and your sticker.
 2. **Pick a number**: type one, hit "Surprise me", or choose one that's popular nearby.
-3. **Answer**: you see the question for that number. Send your answer to the screen, or skip to another number.
+3. **Answer**: you see the question for that number. Send your answer to the screen, or go back and pick a different number.
 4. **Look up**: your answer is on the screen in front of you. Look up to see what the people around you said.
 5. **Wear it**: get your sticker and go start a conversation.
 

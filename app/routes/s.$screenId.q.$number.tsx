@@ -1,11 +1,10 @@
 // Step 3 — Answer the question for this number (max 80 chars).
 import { useState } from "react";
-import { data, Form, redirect, useNavigate, useNavigation } from "react-router";
+import { data, Form, Link, redirect, useNavigation } from "react-router";
 import type { Route } from "./+types/s.$screenId.q.$number";
 import { getQuestion, getScreen, sql } from "~/lib/db.server";
 import { requireParticipant } from "~/lib/guard.server";
 import { HEX, isColor, MAX_ANSWER, MAX_NUMBER, ON_COLOR } from "~/lib/people";
-import { randomNumber } from "~/lib/random";
 
 function parseNumber(raw: string) {
   const n = Number(raw);
@@ -37,7 +36,6 @@ export async function action({ params, request }: Route.ActionArgs) {
 
 export default function Answer({ loaderData, actionData, params }: Route.ComponentProps) {
   const { me, question } = loaderData;
-  const navigate = useNavigate();
   const busy = useNavigation().state === "submitting";
   const [text, setText] = useState("");
   const c = isColor(me.color) ? me.color : "coral";
@@ -87,16 +85,12 @@ export default function Answer({ loaderData, actionData, params }: Route.Compone
           >
             {busy ? "Sending…" : "Send to the screen"}
           </button>
-          <button
-            type="button"
-            onClick={() => {
-              setText("");
-              navigate(`/s/${params.screenId}/q/${randomNumber(question.number)}`, { replace: true });
-            }}
-            className="w-full py-3 text-base font-semibold text-muted underline underline-offset-4"
+          <Link
+            to={`/s/${params.screenId}/pick`}
+            className="block w-full py-3 text-center text-base font-semibold text-muted underline underline-offset-4"
           >
-            Skip, give me another number
-          </button>
+            Pick a different number
+          </Link>
         </div>
       </Form>
     </main>
