@@ -1,0 +1,34 @@
+// Phone layout for everyone who scanned a given screen's QR code.
+import { Link, Outlet } from "react-router";
+import type { Route } from "./+types/s.$screenId";
+import { getParticipant, getScreen } from "~/lib/db.server";
+import { participantId } from "~/lib/session.server";
+import { HEX, isColor } from "~/lib/people";
+
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const [screen, participant] = await Promise.all([
+    getScreen(params.screenId),
+    getParticipant(await participantId(request)),
+  ]);
+  return { screen, participant };
+}
+
+export default function PhoneLayout({ loaderData }: Route.ComponentProps) {
+  const { screen, participant } = loaderData;
+  const color = participant && isColor(participant.color) ? HEX[participant.color] : null;
+  return (
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1rem,env(safe-area-inset-top))]">
+      <header className="flex items-center justify-between py-2">
+        <Link to={`/s/${screen.id}/pick`} className="text-[15px] font-extrabold tracking-tight">
+          More Than a Number
+        </Link>
+        <span className="flex items-center gap-2 text-sm font-medium text-muted">
+          {color && <span aria-hidden className="size-3 rounded-full" style={{ background: color }} />}
+          {participant?.first_name ? `${participant.first_name} · ` : ""}
+          {screen.name}
+        </span>
+      </header>
+      <Outlet />
+    </div>
+  );
+}
