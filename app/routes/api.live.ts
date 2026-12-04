@@ -2,7 +2,7 @@
 //                 add &rows=1                                → { rows } (polling fallback)
 import { data } from "react-router";
 import type { Route } from "./+types/api.live";
-import { answersForNumber, elsewhereFor, feedFor, getScreen } from "~/lib/db.server";
+import { answersForNumber, currentSpotlight, elsewhereFor, feedFor, getScreen } from "~/lib/db.server";
 import { sealLive } from "~/lib/realtime.server";
 import { MAX_NUMBER } from "~/lib/people";
 
@@ -26,6 +26,9 @@ export async function loader({ request }: Route.LoaderArgs) {
   if (kind === "number") {
     const n = Number(param);
     if (!Number.isInteger(n) || n < 1 || n > MAX_NUMBER) throw data("Bad number", { status: 400 });
+    // Only the question of the hour is public (it's on every screen). Answers to
+    // other numbers are never served, so phones can't browse what people wrote.
+    if (n !== (await currentSpotlight()).number) throw data("Not available", { status: 403 });
     if (wantRows) return Response.json({ rows: await answersForNumber(n) }, { headers });
     return Response.json({ sealed: await sealLive("number", n) }, { headers });
   }
