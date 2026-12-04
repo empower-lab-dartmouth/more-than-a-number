@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Source for header.png (README header, 1280×200). Render with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+       --force-device-scale-factor=2 --window-size=1280,200 --virtual-time-budget=5000 \
+       --screenshot=.github/assets/header.png .github/assets/header.html -->
+<html>
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&display=block" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1280px; height: 200px; overflow: hidden; }
+  body { background: #1E1A16; color: #FBF6EE; font-family: "Inter Tight", sans-serif; position: relative; }
+  .row { position: absolute; left: 64px; top: 0; bottom: 0; display: flex; align-items: center; gap: 28px; }
+  .mark { width: 96px; height: auto; flex-shrink: 0; }
+  h1 { font-size: 52px; font-weight: 900; line-height: 1; letter-spacing: -0.035em; white-space: nowrap; }
+  .tag { margin-top: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+  .tag b { color: #FF6B57; font-weight: 800; }
+  .tag span { margin-left: 14px; font-size: 15px; font-weight: 500; color: rgba(251, 246, 238, 0.6); }
+  .sticker {
+    position: absolute; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; letter-spacing: -0.04em; box-shadow: 0 6px 0 rgba(0, 0, 0, 0.25);
+  }
+</style>
+</head>
+<body>
+  <div class="row">
+    <svg class="mark" viewBox="114 173 300 166" aria-hidden="true">
+      <polygon fill="#FF6B57" points="114,188 234,238 234,274 114,324 114,284 190,256 114,228" />
+      <g fill="#FBF6EE">
+        <polygon points="308,173 340,173 313,339 281,339" />
+        <polygon points="367,173 399,173 372,339 340,339" />
+        <polygon points="281,213 414,213 408,244 275,244" />
+        <polygon points="271,269 404,269 399,300 266,300" />
+      </g>
+    </svg>
+    <div>
+      <h1>More Than a Number</h1>
+      <p class="tag">Pick a number. <b>Wear it.</b> Ask about it.<span>CHI 2027 · Pittsburgh</span></p>
+    </div>
+  </div>
+
+  <div class="sticker" style="left:930px; top:44px; width:110px; height:110px; background:#FF6B57; color:#1E1A16; font-size:52px; transform:rotate(-8deg)">42</div>
+  <div class="sticker" style="left:1050px; top:24px; width:80px; height:80px; background:#2F6BF0; color:#FFFFFF; font-size:38px; transform:rotate(10deg)">7</div>
+  <div class="sticker" style="left:1060px; top:106px; width:76px; height:76px; background:#FFC93C; color:#1E1A16; font-size:28px; transform:rotate(6deg)">300</div>
+  <div class="sticker" style="left:1150px; top:58px; width:70px; height:70px; background:#7C4DEB; color:#FFFFFF; font-size:30px; transform:rotate(-12deg)">27</div>
+</body>
+</html>
