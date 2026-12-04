@@ -9,7 +9,7 @@ import { randomNumber } from "~/lib/random";
 
 function parseNumber(raw: string) {
   const n = Number(raw);
-  if (!Number.isInteger(n) || n < 1 || n > MAX_NUMBER) throw data("Pick a number from 1 to 3000", { status: 404 });
+  if (!Number.isInteger(n) || n < 1 || n > MAX_NUMBER) throw data(`Pick a number from 1 to ${MAX_NUMBER}`, { status: 404 });
   return n;
 }
 

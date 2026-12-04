@@ -1,4 +1,4 @@
-// Step 2 — Pick a number: keypad 1–3000, surprise me, popular here.
+// Step 2 — Pick a number: keypad 1–MAX_NUMBER, surprise me, popular here.
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import type { Route } from "./+types/s.$screenId.pick";
@@ -40,7 +40,7 @@ export default function Pick({ loaderData, params }: Route.ComponentProps) {
   return (
     <main className="flex flex-1 flex-col">
       <h1 className="mt-4 text-[26px] font-extrabold leading-none tracking-tight">Pick a number</h1>
-      <p className="mt-2 text-muted">Any number from 1 to 3,000. Same number, same question, for everyone.</p>
+      <p className="mt-2 text-muted">Any number from 1 to {MAX_NUMBER}. Same number, same question, for everyone.</p>
 
       {/* A real input: type directly (opens the numeric keyboard) or use the keypad below. */}
       <form

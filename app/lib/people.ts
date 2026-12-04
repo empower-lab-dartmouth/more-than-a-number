@@ -32,7 +32,7 @@ export const isColor = (c: unknown): c is PersonColor => COLORS.includes(c as Pe
 export const isTag = (t: unknown): t is Tag => TAGS.some((x) => x.id === t);
 
 export const MAX_ANSWER = 80;
-export const MAX_NUMBER = 3000;
+export const MAX_NUMBER = 500; // keep in sync with TOTAL in scripts/questions.ts
 
 export function timeAgo(date: Date | string, now = Date.now()) {
   const s = Math.max(0, Math.round((now - new Date(date).getTime()) / 1000));

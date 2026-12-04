@@ -1,6 +1,8 @@
-// Builds the 3,000 questions. Each number always maps to the same question.
+// Builds the numbered questions (1–TOTAL). Each number always maps to the same question.
 // Hand-written questions come first; templated ones fill the rest. A seeded
 // shuffle spreads them out, then a few anchor numbers are pinned.
+
+export const TOTAL = 500; // keep in sync with MAX_NUMBER in app/lib/people.ts
 
 export type Question = { number: number; text: string; kind: "personal" | "chi"; spotlight: boolean };
 
@@ -197,11 +199,11 @@ export const PINNED: Record<number, { text: string; kind: Question["kind"] }> = 
   88: { text: "What's a small thing that makes your day better?", kind: "personal" },
   128: { text: "What's the best conversation you've had this week?", kind: "chi" },
   300: { text: "What song do you know every word to?", kind: "personal" },
-  512: { text: "What's your go-to karaoke song?", kind: "personal" },
-  777: { text: "What's the kindest thing a stranger did for you?", kind: "personal" },
-  1000: { text: "What was your very first job?", kind: "personal" },
-  1500: { text: "What's a food you could eat every single day?", kind: "personal" },
-  2027: { text: "What would you tell yourself at your first CHI?", kind: "chi" },
+  256: { text: "What's your go-to karaoke song?", kind: "personal" },
+  77: { text: "What's the kindest thing a stranger did for you?", kind: "personal" },
+  100: { text: "What was your very first job?", kind: "personal" },
+  150: { text: "What's a food you could eat every single day?", kind: "personal" },
+  27: { text: "What would you tell yourself at your first CHI?", kind: "chi" },
 };
 
 export function buildQuestions(): Question[] {
@@ -228,12 +230,12 @@ export function buildQuestions(): Question[] {
   }
   const pinnedCount = Object.keys(PINNED).length;
   for (const t of templated) {
-    if (pool.length >= 3000 - pinnedCount) break;
+    if (pool.length >= TOTAL - pinnedCount) break;
     push(t, "personal");
   }
-  if (pool.length < 3000 - pinnedCount) throw new Error(`Only ${pool.length} questions`);
+  if (pool.length < TOTAL - pinnedCount) throw new Error(`Only ${pool.length} questions`);
 
-  // Shuffle whole pool so hand-written questions are spread across 1–3000.
+  // Shuffle whole pool so hand-written questions are spread across 1–TOTAL.
   for (let i = pool.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
@@ -241,7 +243,7 @@ export function buildQuestions(): Question[] {
 
   const out: Question[] = [];
   let k = 0;
-  for (let n = 1; n <= 3000; n++) {
+  for (let n = 1; n <= TOTAL; n++) {
     const pinned = PINNED[n];
     const p = pinned ?? pool[k++];
     out.push({ number: n, text: p.text, kind: p.kind, spotlight: Boolean(pinned) });

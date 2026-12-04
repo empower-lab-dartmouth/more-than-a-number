@@ -52,7 +52,7 @@ export default function Admin({ loaderData }: Route.ComponentProps) {
             name="number"
             type="number"
             min={1}
-            max={3000}
+            max={500}
             required
             placeholder="Number"
             className="w-32 rounded-xl border border-line px-3 py-2"
