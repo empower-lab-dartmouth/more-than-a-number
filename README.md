@@ -1,3 +1,5 @@
+![More Than a Number: Pick a number. Wear it. Ask about it.](.github/assets/banner.png)
+
 # More Than a Number
 
 **Pick a number. Wear it. Ask about it.**
