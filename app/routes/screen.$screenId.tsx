@@ -1,5 +1,5 @@
 // Hallway screen (16:9).
-// Left: question of the hour — the SAME question on every screen, rotating hourly —
+// Left: question of the hour — the SAME question on every screen, rotating hourly (SPOTLIGHT_SECONDS) —
 //       with a rotating 2×2 of answers from anywhere.
 // Right: the 4 newest answers from people at THIS screen. If the screen has been quiet,
 //        empty rows are filled with recent answers from other locations ("from Hall B").
@@ -11,6 +11,7 @@ import QRCode from "qrcode";
 import type { Route } from "./+types/screen.$screenId";
 import { answersForNumber, currentSpotlight, elsewhereFor, feedFor, getScreen } from "~/lib/db.server";
 import { realtimeUrl, sealLive } from "~/lib/realtime.server";
+import { DEMO } from "~/lib/demo.server";
 import { useLiveRows, useNow } from "~/lib/live";
 import { LogoMark } from "~/components/Logo";
 import { HEX, isColor, ON_COLOR, tagLabel, timeAgo, type AnswerRow } from "~/lib/people";
@@ -56,6 +57,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     realtimeUrl,
     qr,
     joinUrl,
+    demo: DEMO,
   };
 }
 
@@ -83,6 +85,7 @@ export default function HallwayScreen({ loaderData }: Route.ComponentProps) {
     realtimeUrl,
   });
   useHourlyRotation(spotlight.nextChangeAt);
+  useDemoTicks(loaderData.demo, screen.id);
   const scale = useStageScale();
   const now = useNow(10_000);
   const justNow = useJustArrived(feed.rows);
@@ -277,6 +280,22 @@ function useHourlyRotation(nextChangeAt: number) {
   }, [nextChangeAt]);
 }
 
+/** Demo mode: keep nudging the server to add simulated answers (it rate-limits). ?demo=0 opts a screen out. */
+function useDemoTicks(enabled: boolean, screenId: string) {
+  useEffect(() => {
+    if (!enabled || new URLSearchParams(location.search).get("demo") === "0") return;
+    let timer: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const body = new FormData();
+      body.set("screenId", screenId);
+      fetch("/api/demo", { method: "POST", body }).catch(() => {});
+      timer = setTimeout(tick, 2500 + Math.random() * 3000);
+    };
+    timer = setTimeout(tick, 2000);
+    return () => clearTimeout(timer);
+  }, [enabled, screenId]);
+}
+
 /** Scale the fixed 1280×720 stage to fit the viewport. */
 function useStageScale() {
   const [scale, setScale] = useState(1);
@@ -293,7 +312,9 @@ function useStageScale() {
 /** Ids that appeared after mount, kept for JUST_NOW_MS so the screen can celebrate them. */
 function useJustArrived(rows: AnswerRow[]) {
   const known = useRef<Set<string> | null>(null);
+  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
   const [fresh, setFresh] = useState<Set<string>>(new Set());
+  useEffect(() => () => timers.current.forEach(clearTimeout), []);
   useEffect(() => {
     if (!known.current) {
       known.current = new Set(rows.map((r) => r.id));
@@ -303,14 +324,16 @@ function useJustArrived(rows: AnswerRow[]) {
     if (!arrived.length) return;
     arrived.forEach((id) => known.current!.add(id));
     setFresh((prev) => new Set([...prev, ...arrived]));
-    const t = setTimeout(() => {
-      setFresh((prev) => {
-        const next = new Set(prev);
-        arrived.forEach((id) => next.delete(id));
-        return next;
-      });
-    }, JUST_NOW_MS);
-    return () => clearTimeout(t);
+    // Each arrival expires on its own timer; later arrivals must not cancel it.
+    timers.current.push(
+      setTimeout(() => {
+        setFresh((prev) => {
+          const next = new Set(prev);
+          arrived.forEach((id) => next.delete(id));
+          return next;
+        });
+      }, JUST_NOW_MS),
+    );
   }, [rows]);
   return fresh;
 }

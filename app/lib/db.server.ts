@@ -67,32 +67,45 @@ export async function elsewhereFor(screenId: string) {
 }
 
 /**
+ * How long each "question of the hour" stays up. 3600 in production; set
+ * SPOTLIGHT_SECONDS lower (e.g. 120) for a demo so you can watch it rotate.
+ */
+export const SPOTLIGHT_SECONDS = Math.max(15, Number(process.env.SPOTLIGHT_SECONDS) || 3600);
+
+function currentPeriod() {
+  const ms = SPOTLIGHT_SECONDS * 1000;
+  const index = Math.floor(Date.now() / ms);
+  return { index, start: new Date(index * ms), end: (index + 1) * ms };
+}
+
+/**
  * The question of the hour, shared by every screen. An admin override for the
- * current hour wins; otherwise it cycles through spotlight questions, one per hour.
+ * current period wins; otherwise it cycles through spotlight questions, one per period.
  */
 export async function currentSpotlight() {
-  const rows = await sql.query(`
-    WITH pool AS (
-      SELECT number, row_number() OVER (ORDER BY number) - 1 AS i, count(*) OVER () AS n
-      FROM questions WHERE spotlight
-    )
-    SELECT q.number, q.text,
-           extract(epoch FROM date_trunc('hour', now()) + interval '1 hour') * 1000 AS next_change_at
-    FROM questions q
-    WHERE q.number = coalesce(
-      (SELECT number FROM spotlight_overrides WHERE hour_start = date_trunc('hour', now())),
-      (SELECT number FROM pool WHERE i = (floor(extract(epoch FROM now()) / 3600)::bigint % n)),
-      42
-    )`);
-  const r = rows[0] as { number: number; text: string; next_change_at: string | number };
-  return { number: r.number, text: r.text, nextChangeAt: Number(r.next_change_at) };
+  const period = currentPeriod();
+  const rows = await sql.query(
+    `WITH pool AS (
+       SELECT number, row_number() OVER (ORDER BY number) - 1 AS i, count(*) OVER () AS n
+       FROM questions WHERE spotlight
+     )
+     SELECT q.number, q.text FROM questions q
+     WHERE q.number = coalesce(
+       (SELECT number FROM spotlight_overrides WHERE hour_start = $1),
+       (SELECT number FROM pool WHERE i = $2::bigint % n),
+       42
+     )`,
+    [period.start, period.index],
+  );
+  const r = rows[0] as { number: number; text: string };
+  return { number: r.number, text: r.text, nextChangeAt: period.end };
 }
 
 export async function setSpotlightForThisHour(n: number) {
   await sql.query(
-    `INSERT INTO spotlight_overrides (hour_start, number) VALUES (date_trunc('hour', now()), $1)
+    `INSERT INTO spotlight_overrides (hour_start, number) VALUES ($1, $2)
      ON CONFLICT (hour_start) DO UPDATE SET number = EXCLUDED.number, created_at = now()`,
-    [n],
+    [currentPeriod().start, n],
   );
 }
 
