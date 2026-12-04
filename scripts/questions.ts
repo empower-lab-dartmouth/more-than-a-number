@@ -96,7 +96,6 @@ const HANDWRITTEN: string[] = [
 
 const CHI: string[] = [
   "Your first CHI memory?",
-  "Worst interface you used today?",
   "What's a paper that changed how you think?",
   "Which talk are you most excited about this week?",
   "What's a tool you can't do research without?",
@@ -196,7 +195,7 @@ export const PINNED: Record<number, { text: string; kind: Question["kind"] }> = 
   42: { text: "What's a smell that takes you home?", kind: "personal" },
   64: { text: "What made you fall in love with HCI?", kind: "chi" },
   88: { text: "What's a small thing that makes your day better?", kind: "personal" },
-  128: { text: "Worst interface you used today?", kind: "chi" },
+  128: { text: "What's the best conversation you've had this week?", kind: "chi" },
   300: { text: "What song do you know every word to?", kind: "personal" },
   512: { text: "What's your go-to karaoke song?", kind: "personal" },
   777: { text: "What's the kindest thing a stranger did for you?", kind: "personal" },

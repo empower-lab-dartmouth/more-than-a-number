@@ -94,8 +94,8 @@ const answers: [number, number, string, string, number][] = [
   [3, 88, "A green light streak on my bike ride", "foyer", 105],
   [10, 88, "When the dog sighs and lies on my feet", "hall-b", 66],
   [15, 88, "Clean socks", "foyer", 28],
-  [2, 128, "A hotel shower with five unlabeled knobs", "hall-b", 115],
-  [7, 128, "Airport kiosk that timed out mid-passport", "foyer", 58],
+  [2, 128, "My advisor's career advice on the bus", "hall-b", 115],
+  [7, 128, "Someone else who also answered #42!", "foyer", 58],
   [9, 300, "Every single word of Hamilton. Sorry.", "foyer", 135],
   [14, 300, "Waterfalls by TLC", "hall-b", 92],
   [6, 300, "The Fresh Prince theme", "foyer", 41],
@@ -118,13 +118,13 @@ const answers: [number, number, string, string, number][] = [
   [12, 2027, "Bring snacks. Bring two chargers.", "hall-b", 77],
   // Live feed, any number
   [10, 300, "Bohemian Rhapsody, including the guitar solo", "hall-b", 26],
-  [11, 128, "A parking meter that wanted my zip code", "hall-b", 17],
+  [11, 128, "A hallway chat about birdwatching", "hall-b", 17],
   [12, 1000, "Folding sweaters at a mall", "hall-b", 12],
   [13, 7, "This one! Hi everyone 👋", "hall-b", 8],
   [15, 2027, "Talk to more people in the hallway", "hall-b", 5],
-  [8, 128, "The badge printer this morning", "hall-b", 3],
+  [8, 128, "Two strangers and a broken coffee machine", "hall-b", 3],
   [5, 300, "Dancing Queen, sadly", "foyer", 10],
-  [3, 128, "My own prototype, honestly", "foyer", 6],
+  [3, 128, "Arguing about fonts over lunch", "foyer", 6],
 ];
 await sql.query(
   `INSERT INTO answers (participant_id, number, text, screen_id, created_at)
